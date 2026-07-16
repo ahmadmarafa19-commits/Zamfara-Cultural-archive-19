@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Zamfara Cultural Language Archive</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#C89B3C" stroke-width="1.4"/><path d="M15 9 L21 15 L15 21 L9 15 Z" fill="#C89B3C"/></svg>
+      Zamfara Cultural Language Archive
+    </a>
+    <ul class="navlinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#stories">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navtools">
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="nav-auth" id="navAuth" data-base="../"></div>
+      <button class="icon-btn navtoggle" id="mobileBtn" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="auth-shell">
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to manage the archive or pick up where you left off.</p>
+
+    <div class="auth-alert" id="authAlert" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="row-between">
+        <label class="field-check">
+          <input type="checkbox" id="rememberMe"> Remember me
+        </label>
+        <button type="button" class="forgot-link" id="forgotLink">Forgot password?</button>
+      </div>
+      <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;">Sign In</button>
+    </form>
+
+    <form id="forgotForm" class="hidden-panel" novalidate>
+      <div class="field">
+        <label for="forgotEmail">Enter your account email</label>
+        <input type="email" id="forgotEmail" required placeholder="you@example.com">
+      </div>
+      <button class="btn btn-outline" type="submit" style="width:100%;justify-content:center;">Send Reset Link</button>
+    </form>
+
+    <p class="auth-foot">Don't have an account? <a href="register.html">Create one</a></p>
+  </div>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

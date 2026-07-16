@@ -1,0 +1,125 @@
+/* =========================================================
+   ZAMFARA CULTURAL LANGUAGE ARCHIVE — ANIMATIONS
+   Transitions, hover states, keyframes, toast & modal motion.
+   ========================================================= */
+
+/* ---------- Global transition defaults ---------- */
+body{ transition:background .4s ease, color .4s ease; }
+a, button{ transition:color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease; }
+
+/* ---------- Nav ---------- */
+.navlinks a{ transition:color .2s ease, border-color .2s ease; }
+.navlinks a:hover{ color:var(--gold-soft); border-color:var(--gold-soft); }
+.navlinks a.active{ color:var(--gold-soft); border-color:var(--gold-soft); }
+.icon-btn{ transition:background .2s ease, border-color .2s ease; }
+.icon-btn:hover{ background:rgba(200,155,60,0.2); border-color:var(--gold); }
+.nav-auth a:hover{ color:var(--gold-soft); }
+
+/* ---------- Buttons ---------- */
+.btn{ transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+.btn:hover:not([disabled]){ transform:translateY(-2px); }
+.btn-gold:hover:not([disabled]){ background:var(--gold-soft); }
+.btn-ghost:hover:not([disabled]){ border-color:var(--gold); color:var(--gold-soft); }
+.btn-clay:hover:not([disabled]){ background:#8f4526; }
+.btn-outline:hover:not([disabled]){ border-color:var(--gold); color:var(--gold); }
+
+/* ---------- Chips / filters ---------- */
+.chip{ transition:background .2s ease, color .2s ease, border-color .2s ease; }
+.chip:hover{ background:var(--indigo); color:var(--cream); border-color:var(--indigo); }
+
+/* ---------- Cards ---------- */
+.card{ transition:border-color .25s ease, transform .25s ease; }
+.card:hover{ border-color:var(--gold); }
+.cat-card{ transition:border-color .2s ease, transform .2s ease; }
+.cat-card:hover{ border-color:var(--gold); transform:translateY(-3px); }
+.read-more{ transition:opacity .2s ease; }
+.read-more:hover{ opacity:.75; }
+.lang-toggle button{ transition:background .2s ease, color .2s ease; }
+.story-full{ animation:fadeIn .3s ease; }
+
+/* ---------- Proverbs ---------- */
+.play-btn{ transition:background .2s ease, transform .2s ease; }
+.play-btn:hover{ background:rgba(200,155,60,0.2); transform:scale(1.06); }
+
+/* ---------- Audio ---------- */
+.audio-row{ transition:border-color .2s ease, background .2s ease; }
+.audio-row:hover{ border-color:var(--gold); }
+.audio-play{ transition:background .2s ease, transform .2s ease; }
+.audio-play:hover{ background:var(--indigo-2); }
+.player-btn{ transition:background .2s ease, color .2s ease, transform .2s ease; }
+.player-btn:hover{ background:rgba(200,155,60,0.2); }
+.player-btn.primary:hover{ background:var(--gold-soft); transform:scale(1.05); }
+.player-range{ transition:background .2s ease; }
+
+/* Equalizer bars shown on the currently playing track */
+@keyframes eqBar{
+  0%,100%{ transform:scaleY(.4); }
+  50%{ transform:scaleY(1); }
+}
+.audio-row.playing .eq i{ animation:eqBar .9s ease-in-out infinite; transform-origin:bottom; }
+.audio-row.playing .eq i:nth-child(2){ animation-delay:.15s; }
+.audio-row.playing .eq i:nth-child(3){ animation-delay:.3s; }
+
+/* ---------- Gallery ---------- */
+.gtile img{ transition:transform .5s ease; }
+.gtile:hover img{ transform:scale(1.06); }
+.gtile-label{ transition:opacity .3s ease; }
+
+/* Lightbox open/close */
+.lightbox{ opacity:0; transition:opacity .25s ease; }
+.lightbox.open{ opacity:1; animation:fadeIn .25s ease; }
+.lightbox-stage{ animation:slideUp .3s ease; }
+.lightbox-nav{ transition:background .2s ease, transform .2s ease; }
+.lightbox-nav:hover{ background:rgba(200,155,60,0.35); transform:translateY(-50%) scale(1.08); }
+.lightbox-close:hover{ color:var(--gold-soft); }
+.lightbox-zoom:hover{ background:rgba(200,155,60,0.25); }
+.lightbox-frame img{ transition:transform .3s ease; }
+
+/* ---------- Forms ---------- */
+.field input,.field textarea,.field select{ transition:border-color .2s ease; }
+.field input:focus,.field textarea:focus,.field select:focus{ border-color:var(--gold); outline:none; }
+.field.has-error{ animation:shake .3s ease; }
+
+/* ---------- Modals ---------- */
+.modal-bg{ opacity:0; transition:opacity .2s ease; }
+.modal-bg.open{ opacity:1; }
+.modal-box{ animation:slideUp .25s ease; }
+
+/* ---------- Toast ---------- */
+.toast{ transform:translateX(-50%) translateY(20px); transition:opacity .3s ease, transform .3s ease; }
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeIn{
+  from{ opacity:0; }
+  to{ opacity:1; }
+}
+@keyframes slideUp{
+  from{ opacity:0; transform:translateY(18px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+@keyframes shake{
+  0%,100%{ transform:translateX(0); }
+  25%{ transform:translateX(-4px); }
+  75%{ transform:translateX(4px); }
+}
+@keyframes spin{
+  to{ transform:rotate(360deg); }
+}
+.spinner{ animation:spin .8s linear infinite; }
+
+/* ---------- Focus visibility (accessibility) ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}

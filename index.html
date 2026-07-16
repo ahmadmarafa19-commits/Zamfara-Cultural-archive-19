@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamfara Cultural Language Archive</title>
+<meta name="description" content="A bilingual digital archive preserving the stories, proverbs, audio recordings and cultural heritage of Zamfara State, Nigeria, in support of SDG 11.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="#hero" class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#C89B3C" stroke-width="1.4"/><path d="M15 9 L21 15 L15 21 L9 15 Z" fill="#C89B3C"/></svg>
+      Zamfara Cultural Language Archive
+    </a>
+    <ul class="navlinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#proverbs">Proverbs</a></li>
+      <li><a href="#audio">Audio Archive</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="navtools">
+      <button class="icon-btn" id="searchBtn" title="Search" aria-label="Search the archive">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="nav-auth" id="navAuth" data-base=""></div>
+      <button class="icon-btn navtoggle" id="mobileBtn" aria-label="Open menu" aria-controls="primary-menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-inner">
+    <div class="sdg-badge"><span class="sdg-dot" aria-hidden="true"></span> SDG 11 &middot; Sustainable Cities &amp; Communities</div>
+    <h1>Zamfara Cultural <em>Language</em> Archive</h1>
+    <p class="sub">Preserving the language, traditions, stories, and wisdom of Zamfara for future generations — one proverb, one recording, one memory at a time.</p>
+    <div class="cta-row">
+      <a href="#stories" class="btn btn-gold">Explore Archive</a>
+      <a href="#audio" class="btn btn-ghost">Listen to Audio</a>
+      <a href="#stories" class="btn btn-ghost">Browse Stories</a>
+    </div>
+  </div>
+</section>
+<div class="diamond-rule" aria-hidden="true"></div>
+
+<!-- STORIES -->
+<section id="stories" aria-labelledby="stories-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Digital Archive</span>
+      <h2 id="stories-heading">Stories &amp; Folklore</h2>
+      <p>Oral tales passed down through generations of Zamfara households, transcribed and translated so they can travel further than the fireside.</p>
+    </div>
+    <div class="filter-row" id="storyFilters" role="group" aria-label="Filter stories by category">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="Folktale">Folktale</button>
+      <button class="chip" data-cat="Legend">Legend</button>
+      <button class="chip" data-cat="History">History</button>
+      <button class="chip" data-cat="Fable">Fable</button>
+    </div>
+    <div class="grid grid-3" id="storyGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PROVERBS -->
+<section id="proverbs" class="sec-alt" aria-labelledby="proverbs-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Oral Wisdom</span>
+      <h2 id="proverbs-heading">Proverbs of Zamfara</h2>
+      <p>Karin magana — the compressed wisdom of the Hausa people, still spoken at naming ceremonies, farms, and family compounds today.</p>
+    </div>
+    <div class="filter-row" id="proverbFilters" role="group" aria-label="Filter proverbs by theme">
+      <button class="chip active" data-theme-f="all">All Themes</button>
+      <button class="chip" data-theme-f="Wisdom">Wisdom</button>
+      <button class="chip" data-theme-f="Family">Family</button>
+      <button class="chip" data-theme-f="Respect">Respect</button>
+      <button class="chip" data-theme-f="Leadership">Leadership</button>
+      <button class="chip" data-theme-f="Farming">Farming</button>
+      <button class="chip" data-theme-f="Religion">Religion</button>
+    </div>
+    <div class="grid grid-3" id="proverbGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- AUDIO -->
+<section id="audio" aria-labelledby="audio-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Media Library</span>
+      <h2 id="audio-heading">Audio Archive</h2>
+      <p>Recordings of native speakers, oral histories, and traditional songs, gathered from elders and custodians across Zamfara State.</p>
+    </div>
+    <div id="audioList"></div>
+    <p class="note">Sample placeholder recordings ship with this build so every player control is fully functional — see assets/audio/README.txt to swap in real field recordings.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec-alt" aria-labelledby="gallery-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Visual Heritage</span>
+      <h2 id="gallery-heading">Cultural Gallery</h2>
+      <p>Attire, architecture, festivals, and craft — a visual record of Zamfara life. Select any tile to open it full-size.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" aria-labelledby="categories-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Browse By</span>
+      <h2 id="categories-heading">Categories</h2>
+      <p>Every item in the archive is organised so it can be found again — by scholars, schoolchildren, or the merely curious.</p>
+    </div>
+    <div class="grid grid-4" id="catGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>Zamfara Cultural Language Archive</h5>
+        <p style="font-size:.86rem;line-height:1.6;font-weight:300;max-width:280px;">A living record of Zamfara's language, folklore and craft — preserved in support of SDG 11.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><a href="#stories">Stories</a></li><li><a href="#proverbs">Proverbs</a></li><li><a href="#audio">Audio Archive</a></li><li><a href="#gallery">Gallery</a></li></ul>
+      </div>
+      <div>
+        <h5>Archive</h5>
+        <ul><li><a href="#categories">Categories</a></li><li><a href="pages/about.html">About</a></li><li><a href="pages/contact.html">Contact</a></li><li><a href="pages/admin.html">Admin Login</a></li></ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="pages/about.html">SDG 11 Info</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Zamfara Cultural Language Archive. All rights reserved.</span>
+      <span>Built in support of SDG 11 — Sustainable Cities and Communities.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SEARCH MODAL -->
+<div class="modal-bg" id="searchModal" role="dialog" aria-modal="true" aria-label="Search the archive">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Close search">&times;</button>
+    <h3 style="margin-bottom:16px;">Search the Archive</h3>
+    <div class="search-wrap">
+      <label for="searchInput" class="skip-link" style="position:static;left:auto;">Search</label>
+      <input type="text" id="searchInput" placeholder="Search stories, proverbs, audio, gallery, categories...">
+    </div>
+    <div class="filter-row" role="group" aria-label="Filter search results by type">
+      <button class="chip active">All Content</button>
+      <button class="chip">Stories</button>
+      <button class="chip">Proverbs</button>
+      <button class="chip">Audio</button>
+      <button class="chip">Gallery</button>
+      <button class="chip">Categories</button>
+    </div>
+    <div id="searchResults" style="margin-top:18px;font-size:.86rem;color:var(--ink-soft);"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

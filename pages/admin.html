@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Zamfara Cultural Language Archive</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body data-protected="true">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#C89B3C" stroke-width="1.4"/><path d="M15 9 L21 15 L15 21 L9 15 Z" fill="#C89B3C"/></svg>
+      Zamfara Cultural Language Archive
+    </a>
+    <ul class="navlinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="navtools">
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="nav-auth" id="navAuth" data-base="../"></div>
+      <button class="icon-btn navtoggle" id="mobileBtn" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap admin-shell" id="adminPage">
+  <div class="sec-head">
+    <span class="eyebrow">Signed in as <span id="adminUserName"></span></span>
+    <h2 style="margin-top:10px;">Admin Dashboard</h2>
+    <p>Manage archive content. Stories added here are stored in this browser's local storage and appear immediately on the public Stories section.</p>
+  </div>
+
+  <div class="admin-stats">
+    <div class="stat-card"><span class="num" id="statStories">0</span><br><span>Stories</span></div>
+    <div class="stat-card"><span class="num" id="statProverbs">0</span><br><span>Proverbs</span></div>
+    <div class="stat-card"><span class="num" id="statAudio">0</span><br><span>Audio Tracks</span></div>
+    <div class="stat-card"><span class="num" id="statGallery">0</span><br><span>Gallery Images</span></div>
+  </div>
+
+  <div class="admin-panel">
+    <h3>Add a story</h3>
+    <form id="adminStoryForm" novalidate>
+      <div class="admin-form-row">
+        <div class="field">
+          <label for="adminCategory">Category</label>
+          <select id="adminCategory">
+            <option>Folktale</option>
+            <option>Legend</option>
+            <option>History</option>
+            <option>Fable</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="adminReadTime">Read time</label>
+          <input type="text" id="adminReadTime" placeholder="e.g. 5 min">
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="field">
+          <label for="adminEnTitle">English title</label>
+          <input type="text" id="adminEnTitle" required>
+        </div>
+        <div class="field">
+          <label for="adminHaTitle">Hausa title</label>
+          <input type="text" id="adminHaTitle">
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="field">
+          <label for="adminEnSummary">English summary</label>
+          <textarea id="adminEnSummary" required></textarea>
+        </div>
+        <div class="field">
+          <label for="adminHaSummary">Hausa summary</label>
+          <textarea id="adminHaSummary"></textarea>
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="field">
+          <label for="adminEnFull">English full text</label>
+          <textarea id="adminEnFull" required></textarea>
+        </div>
+        <div class="field">
+          <label for="adminHaFull">Hausa full text</label>
+          <textarea id="adminHaFull"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-gold" type="submit">Add Story to Archive</button>
+    </form>
+  </div>
+
+  <div class="admin-panel">
+    <h3>Manage stories</h3>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Title</th><th>Category</th><th>Source</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="adminStoryTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="admin-panel">
+    <h3>Coming soon</h3>
+    <p style="font-size:.86rem;color:var(--ink-soft);font-weight:300;">Proverb, audio and gallery management, plus a full user directory, are UI-ready but will connect to real storage once this project is wired to Firebase — see auth.js for the intended swap-in points.</p>
+  </div>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
